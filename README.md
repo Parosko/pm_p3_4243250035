@@ -11,9 +11,11 @@
 
 ## 2. Tangkapan Layar Sesi Program
 
-(screenshots/gagal.png)
+![Sesi Program Gagal](screenshots/gagal.png)
 
-(screenshots/hasil_khs.png)
+![Hasil KHS](screenshots/hasil_khs.png)
+
+---
 
 ## 3. Penjelasan Higher-Order Function dan Error Handling
 
