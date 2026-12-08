@@ -44,3 +44,43 @@ String predikat(double ip) {
   if (ip >= 2.00) return 'Cukup';
   return 'Kurang';
 }
+
+void cetakKhs(List<MataKuliah> data, {bool urutkan = true}) {
+  if (data.isEmpty) {
+    print('\nBelum ada data mata kuliah yang dimasukkan.');
+    return;
+  }
+
+  // copy dulu biar list asli ga berubah pas di-sort
+  final hasil = List<MataKuliah>.from(data);
+  if (urutkan) {
+    hasil.sort((a, b) => b.bobot.compareTo(a.bobot));
+  }
+
+  print('\nMata Kuliah                SKS   Nilai');
+  print('--------------------------------------');
+  for (final mk in hasil) {
+    final nama = mk.nama.length > 24
+        ? '${mk.nama.substring(0, 21)}...'
+        : mk.nama.padRight(24);
+    final sks = mk.sks.toString().padLeft(5);
+    final nilai = mk.nilai.padLeft(7);
+    print('$nama$sks$nilai');
+  }
+  print('--------------------------------------');
+
+  final totalSks = hasil.fold<int>(0, (sum, mk) => sum + mk.sks);
+  final ip = hitungIp(hasil);
+  print('Total SKS        : $totalSks');
+  print('IP               : ${ip.toStringAsFixed(2)} (${predikat(ip)})');
+
+  final perbaikan = hasil
+      .where((mk) => mk.bobot < 2)
+      .map((mk) => mk.nama)
+      .toList();
+  if (perbaikan.isNotEmpty) {
+    print('Perlu diperbaiki : ${perbaikan.join(', ')}');
+  } else {
+    print('Perlu diperbaiki : -');
+  }
+}

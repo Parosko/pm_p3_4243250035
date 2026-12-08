@@ -37,6 +37,5 @@ void main() {
     }
   }
 
-  print('\nJumlah MK masuk: ${daftarMk.length}');
-  print('IP sementara: ${hitungIp(daftarMk).toStringAsFixed(2)}');
+  cetakKhs(daftarMk, urutkan: true);
 }
